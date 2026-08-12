@@ -1,0 +1,95 @@
+/* ConnectionStatus.css */
+
+.connection-status {
+  max-width: 640px;
+  margin: 0 auto;
+  transition: border-color var(--transition-med);
+}
+
+.connection-status--ok    { border-color: rgba(109, 186, 138, 0.3); }
+.connection-status--error { border-color: rgba(224, 96, 96, 0.3); }
+.connection-status--loading { border-color: var(--color-border); animation: borderGlow 2s infinite; }
+
+.connection-status__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-md);
+}
+
+.connection-status__indicator {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.connection-status__label {
+  font-weight: 500;
+  font-size: 1rem;
+}
+
+.connection-status__recheck {
+  font-size: 0.8rem;
+  padding: var(--space-xs) var(--space-md);
+}
+
+.connection-status__details {
+  margin-bottom: var(--space-md);
+}
+
+.connection-status__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-sm);
+}
+
+.connection-status__item {
+  background: var(--color-bg-deep);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-sm) var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.connection-status__key {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+}
+
+.connection-status__val {
+  font-size: 0.9rem;
+  color: var(--color-text-primary);
+}
+
+.connection-status__val--ok    { color: var(--color-success-text); }
+.connection-status__val--error { color: var(--color-error-text); }
+
+.connection-status__error-msg {
+  color: var(--color-error-text);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.connection-status__hint {
+  margin-top: var(--space-sm);
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+}
+
+.connection-status__hint code {
+  background: var(--color-bg-deep);
+  padding: 2px 6px;
+  border-radius: 3px;
+  color: var(--color-amber);
+}
+
+.connection-status__time {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  text-align: right;
+  margin-top: var(--space-sm);
+}

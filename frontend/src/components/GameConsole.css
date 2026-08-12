@@ -1,0 +1,142 @@
+/* GameConsole.css */
+
+.game-console {
+  display: flex;
+  flex-direction: column;
+  height: 600px;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  padding: 0 !important; /* Allow internal items to hit boundaries */
+  overflow: hidden;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Warnings and Mode Banner */
+.console-banner {
+  padding: var(--space-sm) var(--space-lg);
+  font-size: 0.8rem;
+  border-bottom: 1px solid var(--color-border);
+  line-height: 1.4;
+}
+
+.console-banner--mock {
+  background: rgba(201, 168, 76, 0.08);
+  color: var(--color-amber-bright);
+  border-color: rgba(201, 168, 76, 0.15);
+}
+
+.console-banner--live {
+  background: rgba(74, 122, 204, 0.08);
+  color: var(--color-blue-bright);
+  border-color: rgba(74, 122, 204, 0.15);
+}
+
+.console-banner--fallback {
+  background: rgba(224, 96, 96, 0.08);
+  color: var(--color-error-text);
+  border-color: rgba(224, 96, 96, 0.15);
+}
+
+/* Scrolling Log Box */
+.console-log {
+  flex: 1;
+  padding: var(--space-lg);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  background: rgba(10, 12, 20, 0.3);
+}
+
+.log-entry {
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+.log-entry--player {
+  color: var(--color-text-primary);
+  font-weight: 500;
+  font-family: var(--font-mono);
+}
+
+.player-symbol {
+  color: var(--color-amber);
+}
+
+.log-entry--narration {
+  color: var(--color-text-secondary);
+  border-left: 2px solid var(--color-border);
+  padding-left: var(--space-md);
+}
+
+.entry-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  margin-top: var(--space-xs);
+}
+
+.intents-badge {
+  background: rgba(201, 168, 76, 0.1);
+  color: var(--color-amber);
+  padding: 0 4px;
+  border-radius: 3px;
+}
+
+.log-entry--loading {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  font-style: italic;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.log-entry--error {
+  background: rgba(224, 96, 96, 0.08);
+  color: var(--color-error-text);
+  border: 1px dashed rgba(224, 96, 96, 0.2);
+  border-radius: var(--radius-sm);
+  padding: var(--space-md);
+}
+
+/* Input Form */
+.console-input-form {
+  display: flex;
+  align-items: center;
+  padding: var(--space-md);
+  background: var(--color-bg-elevated);
+  border-top: 1px solid var(--color-border);
+  gap: var(--space-sm);
+}
+
+.prompt-arrow {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--color-amber);
+  font-size: 1.1rem;
+}
+
+.console-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  padding: var(--space-sm) 0;
+  outline: none;
+}
+
+.console-input::placeholder {
+  color: var(--color-text-muted);
+  opacity: 0.7;
+}
+
+.console-submit-btn {
+  padding: var(--space-sm) var(--space-lg);
+  font-size: 0.85rem;
+}

@@ -1,0 +1,274 @@
+/* ============================================================
+   index.css — Global design system for AI Game Master
+   
+   Design: Dark fantasy aesthetic — deep midnight blues, amber accents,
+   subtle gold gradients. Premium, mysterious, and readable.
+   ============================================================ */
+
+/* ============================================================
+   CSS Custom Properties (Design Tokens)
+   ============================================================ */
+:root {
+  /* Color Palette */
+  --color-bg-deep:       #0a0c14;
+  --color-bg-main:       #0f1220;
+  --color-bg-card:       #151929;
+  --color-bg-elevated:   #1c2235;
+  --color-bg-hover:      #222840;
+
+  --color-border:        rgba(99, 120, 180, 0.15);
+  --color-border-accent: rgba(180, 140, 60, 0.3);
+
+  --color-text-primary:  #e8eaf0;
+  --color-text-secondary:#9aa0b8;
+  --color-text-muted:    #5c6280;
+  --color-text-accent:   #c9a84c;
+
+  --color-amber:         #c9a84c;
+  --color-amber-bright:  #f0c060;
+  --color-amber-dim:     #7a5f1a;
+
+  --color-blue-accent:   #4a7acc;
+  --color-blue-bright:   #6b9ede;
+  --color-blue-dim:      #1a2a4a;
+
+  --color-success:       #3a8a5a;
+  --color-success-text:  #6dba8a;
+  --color-error:         #8a2a2a;
+  --color-error-text:    #e06060;
+  --color-warning:       #8a6a1a;
+  --color-warning-text:  #d4a030;
+
+  /* Typography */
+  --font-display:  'Cinzel', serif;
+  --font-body:     'Inter', sans-serif;
+  --font-mono:     'JetBrains Mono', monospace;
+
+  /* Spacing */
+  --space-xs:  4px;
+  --space-sm:  8px;
+  --space-md:  16px;
+  --space-lg:  24px;
+  --space-xl:  32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+
+  /* Border radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+
+  /* Shadows */
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.4);
+  --shadow-glow: 0 0 20px rgba(201, 168, 76, 0.1);
+  --shadow-blue-glow: 0 0 20px rgba(74, 122, 204, 0.1);
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-med:  280ms ease;
+  --transition-slow: 500ms ease;
+}
+
+/* ============================================================
+   Reset and Base
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg-deep);
+  color: var(--color-text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ============================================================
+   Typography
+   ============================================================ */
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--color-text-primary);
+}
+
+h4, h5, h6 {
+  font-family: var(--font-body);
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+p {
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+}
+
+code, pre {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+}
+
+a {
+  color: var(--color-blue-bright);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--color-amber-bright);
+}
+
+/* ============================================================
+   Scrollbars
+   ============================================================ */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg-main);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-bg-elevated);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-bg-hover);
+}
+
+/* ============================================================
+   Utility Classes
+   ============================================================ */
+
+/* Cards */
+.card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.card-elevated {
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+}
+
+/* Status Indicators */
+.status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: var(--space-xs);
+}
+
+.status-dot.ok       { background: var(--color-success-text); box-shadow: 0 0 6px var(--color-success-text); }
+.status-dot.error    { background: var(--color-error-text);   box-shadow: 0 0 6px var(--color-error-text); }
+.status-dot.loading  { background: var(--color-warning-text); animation: pulse 1.2s infinite; }
+.status-dot.unknown  { background: var(--color-text-muted); }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #c9a84c, #8a6a1a);
+  color: #0a0c14;
+  border-color: var(--color-amber);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #f0c060, #c9a84c);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(201, 168, 76, 0.3);
+}
+
+.btn-secondary {
+  background: var(--color-bg-elevated);
+  color: var(--color-text-primary);
+  border-color: var(--color-border);
+}
+
+.btn-secondary:hover {
+  background: var(--color-bg-hover);
+  border-color: var(--color-border-accent);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* Divider */
+.divider {
+  height: 1px;
+  background: var(--color-border);
+  margin: var(--space-md) 0;
+}
+
+/* Monospace data display */
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+}
+
+/* ============================================================
+   Animations
+   ============================================================ */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+@keyframes borderGlow {
+  0%, 100% { border-color: var(--color-border); }
+  50%       { border-color: var(--color-border-accent); }
+}
+
+.fade-in {
+  animation: fadeIn var(--transition-med) both;
+}

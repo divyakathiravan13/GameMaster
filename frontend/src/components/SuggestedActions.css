@@ -1,0 +1,40 @@
+/* SuggestedActions.css */
+
+.suggested-actions {
+  margin-top: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  animation: fadeIn var(--transition-med) both;
+}
+
+.suggested-actions__label {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+}
+
+.suggested-actions__grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.suggested-action-chip {
+  text-align: left;
+  font-size: 0.85rem;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-card);
+  border-color: var(--color-border);
+  transition: all var(--transition-fast);
+}
+
+.suggested-action-chip:hover:not(:disabled) {
+  border-color: var(--color-amber);
+  color: var(--color-amber-bright);
+  background: rgba(201, 168, 76, 0.04);
+  transform: translateY(-1px);
+}
